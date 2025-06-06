@@ -1,0 +1,58 @@
+.background { 
+  background-image: url("/public/bank-tree.jpeg");
+  width: 100vw;
+   background-size: cover;
+  background-repeat: no-repeat;
+  height: 300px;
+  position: relative;
+}
+
+.upperText { 
+   position: relative;
+  top: 2rem;
+  width: 200px;
+  background: white;
+  padding: 2rem;
+  text-align: left;
+  margin: 0 auto;
+  box-sizing: content-box;
+}
+
+.mainText { 
+  font-weight: bold;
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--dark-blue)
+}
+
+
+.subText { 
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.featureItemContainer { 
+    display: flex;
+    align-items:  flex-start;
+}
+
+@media (min-width: 920px) {
+    .background { 
+         height: 400px;
+            background-position: 0% 33%;
+    }
+
+
+    .upperText { 
+        position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 300px;
+    margin: 2rem;
+    }
+
+    .subText { 
+  font-size: 1.2rem;
+}
+}

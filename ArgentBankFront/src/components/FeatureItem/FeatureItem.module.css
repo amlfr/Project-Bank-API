@@ -1,0 +1,34 @@
+.featureItemContainer { 
+    flex: 1;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.featureItemTitle{
+  color: #222;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+
+.featureItemIcon {
+  width: 100px;
+  border: 10px solid #00bc77;
+  border-radius: 50%;
+  padding: 1rem;
+  box-sizing: content-box;
+}
+
+.featureItemText { 
+    margin: 1rem 0;
+}
+
+.featureItemTextContainer { 
+    text-align: center;
+}

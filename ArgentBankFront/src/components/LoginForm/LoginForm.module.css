@@ -1,0 +1,59 @@
+.loginFormContainer { 
+    background-color: white;
+    box-sizing: border-box;
+  background-color: white;
+  width: 300px;
+  margin: 0 auto;
+  margin-top: 3rem;
+  padding: 2rem;
+   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.signInButton {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 1rem;
+  margin: 1rem auto 0;
+  border-color: #00bc77;
+  background-color: #00bc77;
+  color: #fff;
+ 
+}
+
+.title { 
+    margin: 1.2rem 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--dark-blue);
+}
+
+.sign-in-icon {
+  font-size: 5rem;
+
+}
+
+.inputLabel { 
+    font-weight: bold;
+    color: var(--dark-blue);
+}
+
+.input { 
+    padding: 5px;
+  font-size: 1.2rem;
+}
+
+.inputContainer { 
+    margin-bottom: 1rem;
+}
+
+.rememberMeLabel { 
+    color: var(--dark-blue);
+    margin-left: 0.25rem;
+}
