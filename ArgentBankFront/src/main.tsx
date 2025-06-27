@@ -10,6 +10,8 @@ import LoginPage from './routes/login/login';
 import BaseLayout from './layout/BaseLayout/BaseLayout';
 import UserPage from './routes/user/user';
 import HomePage from './routes/home/home';
+import { Provider } from 'react-redux';
+import { store } from './services/redux/store';
 
 const router = createBrowserRouter([
     {
@@ -24,6 +26,12 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <RouterProvider router={router} />
+         <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>
     </StrictMode>,
 );
+
+
+
+//run backend dns docker use npm run dev:server docker run -d --name mongodb -p 27017:27017 mongo
