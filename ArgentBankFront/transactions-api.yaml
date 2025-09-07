@@ -1,0 +1,227 @@
+swagger: '2.0'
+info:
+  title: Bank Argent API documentation - Phase 2 (Transactions)
+  description: Contains all proposed API endpoints for managing transactions
+  version: '2.0.0'
+  termsOfService: 'http://swagger.io/terms/'
+host: localhost:3001
+basePath: /api/v1
+schemes:
+  - http
+paths:
+  /transactions:
+    get:
+      security:
+        - Bearer: []
+      tags:
+        - Transaction Module
+      summary: Get all transactions for current month
+      description: Returns all user transactions for the current month, grouped by account
+      parameters:
+        - in: query
+          name: accountId
+          type: string
+          required: false
+          description: Filter transactions by account ID (optional)
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: Transactions retrieved successfully
+          schema:
+            $ref: '#/definitions/TransactionListResponse'
+        '400':
+          description: Invalid query parameters
+        '500':
+          description: Internal Server Error
+
+  /transactions/{transactionId}:
+    get:
+      security:
+        - Bearer: []
+      tags:
+        - Transaction Module
+      summary: Get transaction details
+      description: Retrieve detailed information about a specific transaction
+      parameters:
+        - in: path
+          name: transactionId
+          type: string
+          required: true
+          description: ID of the transaction
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: Transaction details retrieved successfully
+          schema:
+            $ref: '#/definitions/Transaction'
+        '404':
+          description: Transaction not found
+        '500':
+          description: Internal Server Error
+
+    put:
+      security:
+        - Bearer: []
+      tags:
+        - Transaction Module
+      summary: Update a transaction
+      description: Update details of a specific transaction
+      parameters:
+        - in: path
+          name: transactionId
+          type: string
+          required: true
+          description: ID of the transaction
+        - in: body
+          name: body
+          required: true
+          description: Transaction data to update
+          schema:
+            $ref: '#/definitions/TransactionUpdate'
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: Transaction updated successfully
+          schema:
+            $ref: '#/definitions/ApiResponse'
+        '400':
+          description: Invalid transaction data
+        '404':
+          description: Transaction not found
+        '500':
+          description: Internal Server Error
+
+    delete:
+      security:
+        - Bearer: []
+      tags:
+        - Transaction Module
+      summary: Delete a transaction
+      description: Delete a transaction by its ID
+      parameters:
+        - in: path
+          name: transactionId
+          type: string
+          required: true
+          description: ID of the transaction
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: Transaction deleted successfully
+          schema:
+            $ref: '#/definitions/ApiResponse'
+        '404':
+          description: Transaction not found
+        '500':
+          description: Internal Server Error
+
+  /transactions:
+    post:
+      security:
+        - Bearer: []
+      tags:
+        - Transaction Module
+      summary: Add a new transaction
+      description: Create a new transaction
+      parameters:
+        - in: body
+          name: body
+          required: true
+          description: New transaction data
+          schema:
+            $ref: '#/definitions/TransactionCreate'
+      produces:
+        - application/json
+      responses:
+        '201':
+          description: Transaction created successfully
+          schema:
+            $ref: '#/definitions/Transaction'
+        '400':
+          description: Invalid transaction data
+        '500':
+          description: Internal Server Error
+
+securityDefinitions:
+  Bearer:
+    type: apiKey
+    name: Authorization
+    in: header
+
+definitions:
+  Transaction:
+    type: object
+    properties:
+      id:
+        type: string
+      accountId:
+        type: string
+      amount:
+        type: number
+      type:
+        type: string
+        description: credit or debit
+      category:
+        type: string
+      date:
+        type: string
+        format: date-time
+      description:
+        type: string
+
+  TransactionCreate:
+    type: object
+    required:
+      - accountId
+      - amount
+      - type
+      - date
+    properties:
+      accountId:
+        type: string
+      amount:
+        type: number
+      type:
+        type: string
+        enum: [credit, debit]
+      category:
+        type: string
+      date:
+        type: string
+        format: date-time
+      description:
+        type: string
+
+  TransactionUpdate:
+    type: object
+    properties:
+      amount:
+        type: number
+      category:
+        type: string
+      description:
+        type: string
+
+  TransactionListResponse:
+    type: object
+    properties:
+      status:
+        type: integer
+      message:
+        type: string
+      body:
+        type: array
+        items:
+          $ref: '#/definitions/Transaction'
+
+  ApiResponse:
+    type: object
+    properties:
+      status:
+        type: integer
+      message:
+        type: string

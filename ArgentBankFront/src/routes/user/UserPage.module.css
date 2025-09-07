@@ -1,0 +1,28 @@
+.main {
+  background-color: var(--background-purple);
+  width: 100%;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+}
+
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0 2rem;
+}
+
+.nameInputContainer {
+  display: flex;
+  gap: 30px;
+  margin: 1rem 0 1.5rem;
+}
+
+.nameInput {
+  height: 2rem;
+}

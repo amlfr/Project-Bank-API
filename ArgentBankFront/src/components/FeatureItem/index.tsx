@@ -1,12 +1,12 @@
 import styles from './FeatureItem.module.css';
 
-interface FeatureItem {
+interface FeatureItemProps {
     svg: string;
     title: number;
     text: string;
 }
 
-const FeatureItem = ({svg, title, text}) => (
+const FeatureItem = ({svg, title, text}: FeatureItemProps) => (
    <div className={styles.featureItemContainer}>
     <img className={styles.featureItemIcon} src={svg}></img>
     <div className={styles.featureItemTextContainer}>
