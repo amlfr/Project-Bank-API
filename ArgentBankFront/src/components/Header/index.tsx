@@ -1,12 +1,8 @@
 import { NavLink } from "react-router-dom";
 import styles from "./Header.module.css";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchUserData } from "../../services/redux/user/userSlice";
-import React from "react";
+import { useSelector } from "react-redux";
 
 const Header = () => {
-  const dispatch = useDispatch();
-
   const auth = useSelector((state) => state.auth.jwt);
   const user = useSelector((state) => state.user);
 

@@ -1,7 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-// Thunks
-// Thunk: Send login credentials to backend
 export const login = createAsyncThunk(
   "auth/login",
   async ({ username, password }, thunkAPI) => {
@@ -30,7 +28,6 @@ export const login = createAsyncThunk(
   }
 );
 
-// Slice
 const authSlice = createSlice({
   name: "auth",
   initialState: {

@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-// Fetch user profile thunk
 export const fetchUserData = createAsyncThunk(
   "user/fetchUserData",
   async (_, thunkAPI) => {
@@ -27,7 +26,6 @@ export const fetchUserData = createAsyncThunk(
   }
 );
 
-// PUT user profile thunk
 export const updateUserData = createAsyncThunk(
   "user/updateUserData",
   async ({ firstName, lastName }, thunkAPI) => {

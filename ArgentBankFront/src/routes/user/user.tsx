@@ -25,12 +25,10 @@ const UserPage = () => {
 
   const editNameFn = async () => {
     if (!isEditing) {
-      // Enter edit mode
       setFirstName(user.data?.firstName || "");
       setLastName(user.data?.lastName || "");
       setIsEditing(true);
     } else {
-      // Submit update
       try {
         await dispatch(updateUserData({ firstName, lastName })).unwrap();
         dispatch(fetchUserData());
